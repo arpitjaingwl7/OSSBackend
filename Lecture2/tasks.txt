@@ -1,0 +1,50 @@
+Lecture-1
+    what is a Fullstack Application
+    Mern stack intro
+
+    Definition + History + Usecase of Node js
+    NPM
+    Express js
+    created 1 st node application using Express
+    package-json and package-lock.json
+    version system
+    Request Handlers
+    HTTP Methods 
+    Middlewares
+
+
+
+Lecture -2|
+
+    Revision
+    Nodemon
+    PostMan overview
+    MongoDB overview
+    Create DB 
+    Mongoose
+    connect DB 
+    MongoDB in Depth
+    Good Practice
+        .env
+        .gitignore
+        .error handling
+        .Project Structure
+
+Lecture- 3
+
+start with building our project
+
+.
+
+
+
+
+
+
+
+
+extrass
+    global
+    this
+    globalThis
+    window
