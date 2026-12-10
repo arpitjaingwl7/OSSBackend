@@ -5,10 +5,13 @@ import mongoose from "mongoose";
 const userSchema=new mongoose.Schema({
     name:{
         type:String,
-        required:[true,"Name is required"]
+        
         
     },
-    age:Number
+    age:{
+        type:Number,
+        required:[true,"Age is required"]
+    }
 })
 
 const User= mongoose.model("User",userSchema)

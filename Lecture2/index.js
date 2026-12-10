@@ -1,13 +1,29 @@
 import express from "express"
 import mongoose from "mongoose"
+import User from "./userModel.js"
+
+import 'dotenv/config'
+
+
 
 const app=express()
 
-const dbUrl="mongodb+srv://arpitjainmits_db_user:OvtgiHMYqyIdHps4@cluster0.j84zdcj.mongodb.net/"
+
+app.use(express.json())
+
+
+
+
+const dbUrl=process.env.dbUrl
+const port=process.env.port
+
+
 const connectDb=async()=>{
   await mongoose.connect(dbUrl)
   console.log("db connected succesfully")
 }
+
+
 
 connectDb()
 
@@ -18,11 +34,30 @@ app.get("/",(req,res)=>{
 
 })
 
-app.get("/sayhello",(req,res)=>{
-    res.send("sayy Hello")
-    console.log(req)
+// Create a post Api to add a user in the DB
+
+app.post("/user",async(req,res)=>{
+
+    const data=req.body
+    const newUser= await User.create(data)
+
+    res.send(newUser)
+
 })
 
-app.listen(3002,()=>{
-    console.log("server is running on port 3002")
+
+// write a api to get all the user
+
+
+app.get("/alluser",async(req,res)=>{
+    
+    const data= await User.find({})
+    res.send(data)
+})
+
+
+
+
+app.listen(port,()=>{
+    console.log(port)
 })
